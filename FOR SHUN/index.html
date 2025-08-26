@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+    body {
+    font-family: 'Nunito', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #F5CBCB;
+    }
+
+    .envelope-img {
+        display: block;
+        margin: 40px auto 20px auto;
+        padding-right: 30px;
+        width: 500px;
+        height: auto;
+        animation: shake 1s infinite alternate;
+
+    }
+
+    @keyframes shake {
+    0%   { transform: rotate(0deg); }
+    25%  { transform: rotate(-4deg); }
+    50%  { transform: rotate(4deg); }
+    75%  { transform: rotate(-4deg); }
+    100% { transform: rotate(0deg); }
+}
+
+    h1 {
+        text-align: center;
+        font-size: 40px;
+        font-weight: 950;
+        color: #17313E;
+    }
+    .incoming-mail {
+        text-align: center;
+    }
+
+    .btn {
+        display: inline-block;
+        margin: 20px 20px;
+        padding: 15px 30px;
+        font-size: 20px;
+        font-weight: bold;
+        color: #17313E;
+        background-color: #F6F5F2;
+        border: none;
+        border-radius: 30px; 
+        text-decoration: none;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+        background-color: #17313E;
+        color: #F6F5F2;
+        scale: 1.05;
+        box-shadow: 0 2px 3px rgb(0, 0, 0.2);
+    }
+
+    .btn-ayoko {
+    position: relative;
+    pointer-events: auto;
+    transition: transform 0.3s cubic-bezier(.4,0,.2,1);
+    }
+
+    .btn-ayoko:hover {
+    transform: translateX(120px) rotate(15deg);
+    }
+
+    .mail-content {
+        visibility: hidden;
+        pointer-events: none;
+        position: fixed;
+        top: 10%;
+        left: 50%;
+        bottom: auto;
+        transform: translate(-50%, 40px) scale(0.95); 
+        opacity: 0;
+        max-width: 700px;
+        max-height: 80vh;
+        overflow-y: auto;
+        width: 90vw;
+        padding: 20px;
+        background-color: #F6F5F2;
+        border-radius: 10px;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+        font-size: 18px;
+        line-height: 1.6;
+        color: #333;
+        z-index: 1000;
+        transition: 
+        opacity 0.4s cubic-bezier(.4,0,.2,1),
+        transform 0.4s cubic-bezier(.4,0,.2,1),
+        visibility 0.4s;
+    }
+
+    .mail-content p {
+        padding-bottom: 20px;
+    }
+
+    .mail-content.show {
+        visibility: visible;
+        pointer-events: auto;
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1); 
+    }
+
+    .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0,0,0,0.3);
+        z-index: 999;
+    }
+    .modal-overlay.show {
+        display: block;
+    }
+</style>
+</head>
+<body>
+    <section class="incoming-mail">
+        <img src="assets/envelope.png" alt="envelope" class="envelope-img">
+        <h1> You have a mail!</h1>
+        <a class="btn" id="openMailBtn" href="javascript:void(0);">Open</a>
+        <a class="btn btn-ayoko" id="ayokoBtn" href="javascript:void(0);">Ayoko &lt;3 </a>
+    </section>
+
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <section class="mail-content" id="mailContent">
+        <img src="assets/forshun.png" alt="For SHUN" style="width: 250px; display:block; margin:0 auto 6px auto; margin-top: -50px;">
+        <p style="margin-top: -50px;">
+            To the person I met at UFO,
+    <br>
+    <br>
+    At first, I was just like, “hala, nagpahabol na customer,” and nag internal panic kasi yung merch nabalik na sa office. Pero syempre, I had to do my part to accommodate you para mabaklan mo pa kami ouh &lt;//33 choz. Pero yes, that was my first impression—customer na naghinagaw. 
+    <br>
+    <br>
+    Second impression? I was like, ang <strong>cute</strong> neto ah? akala ko actually senior kaya gina nong kita HAHAHAHAHA. And if I can recall correctly, you mentioned med. It honestly didn’t click sa akon mind na may west med na gali, I thought nursing ka. So when you said first year ka palang, I was like WHAT so nagolat talaga ako mha HAHAHAAHA
+    <br>
+    <br>
+    Ganon nga, small interactions lang noh. Pero how did I actually develop this kind of feeling? Maybe it’s because of your charm, your smile... how your eyes <i>form a moon shape when you smile</i>, and just your overall vibe. I just found everything about you cute at first glance. Especially nung nagpasilong ta sa cbm sc tent, that’s when I really got to observe you gd.
+    <br>
+    <br>
+    So maybe you’re wondering noh… bakit si ate parang aggressive naman ang approach? Huhuhu pasensya, I just had no other way or means to contact you bi &lt;//33 So I was like, why not shoot my shot?
+    <br>
+    <br>
+    so...
+    <br>
+    <br>
+    Let me introduce myself danay.
+    <br>
+    <br>
+    Hello, I am Gwyneth Aguinea, a 3rd year BSIT student majoring in Software Technology. 
+    <br>
+    <br>
+    My friends call me "Gwai", and you can too since the age gap is really not that big (I'm a 2005 baby). A little bit about my school life, I’m currently the Vice President for IGP in LINK.exe.
+    <br>
+    <br>
+    Single man...never been taken HAHAHAHAHA YIS.
+    <br>
+    <br>
+    I like cats and dogs… actually, any animal that I find cute.
+    <br>
+    <br>    
+    My fave color is pink. I also study languages as a side quest HAHAHA. Oh, and I’m from Negros Occidental (not sa Bacolod, but southern part na).
+    <br>
+    <br>
+    So like, this is just a starter for getting to know you :) Which is honestly my intention in making this website. I know you have your priorities and I respect whatever your decision is :) I'm not in a rush man and I seriously want get to know you as a person.
+    <br>
+    <br>
+    If you’re willing to reciprocate, it’s your turn to introduce yourself naman sa chat &lt;33
+        </p>
+        <div style="display: flex; justify-content: center; gap: 30px; margin-top: 20px;">
+        <a href="aksip.html"><button class="btn" id="aksipBtn">Aksip</button></a>
+        <a href="dili.html"><button class="btn" id="diliBtn">Dili ko</button></a>
+    </div>
+    </section>
+    <script>
+        const ayokoBtn = document.getElementById('ayokoBtn');
+        const directions = [
+            { x: 120, y: 0, rotate: 10 },   // right
+            { x: -120, y: 0, rotate: -10 }, // left
+            { x: 0, y: -60, rotate: -8 },   // up
+            { x: 0, y: 60, rotate: 8 }      // down
+        ];
+        let dirIndex = 0;
+
+        ayokoBtn.addEventListener('mouseenter', () => {
+            const d = directions[dirIndex];
+            ayokoBtn.style.transform = `translate(${d.x}px, ${d.y}px) rotate(${d.rotate}deg)`;
+            dirIndex = (dirIndex + 1) % directions.length;
+        });
+        ayokoBtn.addEventListener('mouseleave', () => {
+            ayokoBtn.style.transform = '';
+        });
+
+        const openBtn = document.getElementById('openMailBtn');
+        const closeBtn = document.getElementById('closeMailBtn');
+        const mailContent = document.getElementById('mailContent');
+        const modalOverlay = document.getElementById('modalOverlay');
+
+        openBtn.onclick = function() {
+            mailContent.classList.add('show');
+            modalOverlay.classList.add('show');
+        };
+        closeBtn.onclick = function() {
+            mailContent.classList.remove('show');
+            modalOverlay.classList.remove('show');
+        };
+        modalOverlay.onclick = function() {
+            mailContent.classList.remove('show');
+            modalOverlay.classList.remove('show');
+        };
+    </script>
+</body>
+</html>
